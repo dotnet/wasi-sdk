@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.Build.NoTargets">
+
+  <PropertyGroup>
+    <TargetFramework>$(BundledNETCoreAppTargetFramework)</TargetFramework>
+    <IsPackable>true</IsPackable>
+    <BeforePack>$(BeforePack);AddPackageContent</BeforePack>
+    <PackageRID Condition="'$(PackageRID)' == '' and '$(BuildOS)' == 'Windows_NT'">win-$(TargetArchitecture)</PackageRID>
+    <PackageRID Condition="'$(PackageRID)' == '' and '$(BuildOS)' == 'OSX'">osx-$(TargetArchitecture)</PackageRID>
+    <PackageRID Condition="'$(PackageRID)' == ''">linux-$(TargetArchitecture)</PackageRID>
+    <PackageId>Microsoft.NET.Runtime.Wasi.$(WasiVersion).Sdk.$(PackageRID)</PackageId>
+    <PackageDescription>The .NET Core fork of the WASI SDK project, used to publish for browser-wasi.</PackageDescription>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="$(RepoRoot)LICENSE" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+  <Target Name="AddPackageContent" DependsOnTargets="GenerateUnixPermissionsFile">
+    <ItemGroup>
+      <!-- Pack appends the %(RecursiveDir) of wildcard items to their PackagePath. -->
+      <Content Include="$(BinDir)**" PackagePath="tools/" />
+      <Content Include="$(UnixFilePermissionsFile)" PackagePath="data/" />
+    </ItemGroup>
+  </Target>
+
+  <!-- The workload installer applies these permissions when it extracts the package. -->
+  <Target Name="GenerateUnixPermissionsFile">
+    <PropertyGroup>
+      <UnixFilePermissionsFile>$(IntermediateOutputPath)UnixFilePermissions.xml</UnixFilePermissionsFile>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <_BinFile Include="$(BinDir)bin\*" />
+      <_UnixFilePermissionsLine Include="&lt;FileList&gt;" />
+      <_UnixFilePermissionsLine Include="&lt;File Path=&quot;tools\bin\%(_BinFile.Filename)%(_BinFile.Extension)&quot; Permission=&quot;755&quot; /&gt;" />
+      <_UnixFilePermissionsLine Include="&lt;/FileList&gt;" />
+    </ItemGroup>
+
+    <WriteLinesToFile File="$(UnixFilePermissionsFile)"
+                      Lines="@(_UnixFilePermissionsLine)"
+                      Overwrite="true"
+                      WriteOnlyWhenDifferent="true" />
+
+    <ItemGroup>
+      <FileWrites Include="$(UnixFilePermissionsFile)" />
+    </ItemGroup>
+  </Target>
+
+</Project>

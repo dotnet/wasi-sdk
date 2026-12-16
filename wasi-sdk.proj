@@ -42,6 +42,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="eng\nuget\Microsoft.NET.Runtime.Wasi.Sdk\Microsoft.NET.Runtime.Wasi.Sdk.proj" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="runtime.$(MonoLLVMTargetOS)-$(TargetArchitecture).Microsoft.NETCore.Runtime.Mono.LLVM.Wasm.A.Transport"
                       Version="$(MonoLLVMClangVersion)"
                       PackageArch="$(TargetArchitecture)"
@@ -234,7 +238,7 @@
   <Target Name="ComposeProduct" AfterTargets="BuildLibCxx">
     <ItemGroup>
       <ComposeFiles Include="$(PackageLLVM)\**" />
-      <ComposeFiles Include="$(BaseIntermediateOutputPath)\sysrootprefix\**" />
+      <ComposeFiles Include="$(ObjDir)\sysrootprefix\**" />
     </ItemGroup>
     <Copy SourceFiles="@(ComposeFiles)" DestinationFolder="$(BinDir)\%(RecursiveDir)" />
     <Copy SourceFiles="$(RootRepoDir)src\config\config.sub" DestinationFolder="$(BinDir)\share\misc" />
@@ -276,7 +280,4 @@
 
   <Target Name="Build" DependsOnTargets="CopyLLVMToTree;BuildLibc;BuildCompilerRt;BuildLibCxx;ComposeProduct" />
   <Target Name="Test" />
-  <Target Name="ReallyPack" BeforeTargets="Pack">
-    <MSBuild Projects="eng/nuget/packages.builds" Targets="Build" />
-  </Target>
 </Project>
