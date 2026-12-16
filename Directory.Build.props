@@ -32,10 +32,6 @@
     <BuildOS Condition="'$(__BuildOS)' == '' And '$([MSBuild]::IsOSPlatform(Linux))' == 'true'">Linux</BuildOS>
     <BuildOS Condition="'$(__BuildOS)' == '' And '$([MSBuild]::IsOSPlatform(OSX))' == 'true'">OSX</BuildOS>
 
-    <!-- TODO: converge on one property for BuildOS and __BuildOS (and similar), and remove these extra lines. -->
-    <__BuildOS>$(BuildOS)</__BuildOS>
-    <__BuildArch>$(BuildArch)</__BuildArch>
-
     <Configuration Condition="'$(Configuration)' == ''">$(BuildType)</Configuration>
     <Platform Condition="'$(Platform)' == ''">$(BuildArch)</Platform>
 
@@ -50,7 +46,7 @@
     <RootRepoDir>$(ProjectDir)</RootRepoDir>
     <ProjectDir Condition="'$(__ProjectDir)'==''">$(MSBuildThisFileDirectory)</ProjectDir>
 
-    <BaseIntermediateOutputPath>$(RootRepoDir)artifacts\obj\$(PlatformConfigPathPart)\</BaseIntermediateOutputPath>
+    <ObjDir>$(RootRepoDir)artifacts\obj\$(PlatformConfigPathPart)\</ObjDir>
 
     <SourceDir>$(__SourceDir)\</SourceDir>
     <SourceDir Condition="'$(__SourceDir)'==''">$(ProjectDir)src\</SourceDir>
@@ -71,10 +67,10 @@
 
     <SourceLLVM>$(RootRepoDir)\src\llvm-project\</SourceLLVM>
 
-    <SysrootDir>$(BaseIntermediateOutputPath)/sysrootprefix/share/wasi-sysroot</SysrootDir>
+    <SysrootDir>$(ObjDir)/sysrootprefix/share/wasi-sysroot</SysrootDir>
 
-    <LibcBuildDir>$(BaseIntermediateOutputPath)/wasi-libc/</LibcBuildDir>
-    <CompilerRtDir>$(BaseIntermediateOutputPath)/compiler-rt/</CompilerRtDir>
-    <LibCxxBuildDir>$(BaseIntermediateOutputPath)/libcxx/</LibCxxBuildDir>
+    <LibcBuildDir>$(ObjDir)/wasi-libc/</LibcBuildDir>
+    <CompilerRtDir>$(ObjDir)/compiler-rt/</CompilerRtDir>
+    <LibCxxBuildDir>$(ObjDir)/libcxx/</LibCxxBuildDir>
   </PropertyGroup>
 </Project>
