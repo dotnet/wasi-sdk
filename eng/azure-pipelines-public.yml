@@ -69,8 +69,16 @@ stages:
 
         steps:
         - bash: |
-            ./build.sh --ci --pack --publish --configuration $(_BuildConfig) $(_InternalBuildArgs) /p:AssetManifestOS=$(assetManifestOS) $(archflag) /p:PlatformName=$(assetManifestPlatform) /p:PackageRID=$(assetManifestOS)-$(assetManifestPlatform) /p:RestoreUsingNuGetTargets=false
+            ./build.sh --ci --pack --publish --configuration $(_BuildConfig) $(_InternalBuildArgs) /p:AssetManifestOS=$(assetManifestOS) $(archflag) /p:PlatformName=$(assetManifestPlatform) /p:PackageRID=$(assetManifestOS)-$(assetManifestPlatform)
           displayName: 'Build and Publish'
+
+        - template: /eng/common/templates/steps/publish-pipeline-artifacts.yml
+          parameters:
+            args:
+              displayName: Publish staged artifacts
+              targetPath: '$(Build.ArtifactStagingDirectory)/artifacts'
+              artifactName: '$(assetManifestOS)_$(assetManifestPlatform)_Artifacts'
+              continueOnError: true
 
         - powershell: $(CheckNuGetSizesScript)
           displayName: Check NuGet sizes
@@ -99,8 +107,16 @@ stages:
 
         steps:
         - bash: |
-            ./build.sh --ci --pack --publish --configuration $(_BuildConfig) $(archflag) $(_InternalBuildArgs) /p:RestoreUsingNuGetTargets=false
+            ./build.sh --ci --pack --publish --configuration $(_BuildConfig) $(archflag) $(_InternalBuildArgs) /p:AssetManifestOS=$(assetManifestOS) /p:PlatformName=$(assetManifestPlatform)
           displayName: 'Build and Publish'
+
+        - template: /eng/common/templates/steps/publish-pipeline-artifacts.yml
+          parameters:
+            args:
+              displayName: Publish staged artifacts
+              targetPath: '$(Build.ArtifactStagingDirectory)/artifacts'
+              artifactName: '$(assetManifestOS)_$(assetManifestPlatform)_Artifacts'
+              continueOnError: true
 
         - powershell: $(CheckNuGetSizesScript)
           displayName: Check NuGet sizes
@@ -142,6 +158,14 @@ stages:
         - script: |
             .\build.cmd -ci -pack -publish -sign -configuration $(_BuildConfig) $(archflag) /p:PackageRID=$(assetManifestOS)-$(assetManifestPlatform) /p:AssetManifestOS=$(assetManifestOS) /p:PlatformName=$(assetManifestPlatform) /p:MsysDir=c:\msys64 /p:SignCheckExclusionsFile='$(Build.SourcesDirectory)/eng/SignCheckExclusionsFile.txt' $(_InternalBuildArgs)
           displayName: 'Build and Publish'
+
+        - template: /eng/common/templates/steps/publish-pipeline-artifacts.yml
+          parameters:
+            args:
+              displayName: Publish staged artifacts
+              targetPath: '$(Build.ArtifactStagingDirectory)/artifacts'
+              artifactName: '$(assetManifestOS)_$(assetManifestPlatform)_Artifacts'
+              continueOnError: true
 
         - powershell: $(CheckNuGetSizesScript)
           displayName: Check NuGet sizes

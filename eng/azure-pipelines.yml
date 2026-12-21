@@ -67,7 +67,7 @@ extends:
 
             steps:
             - bash: |
-                ./build.sh --ci --pack --publish --configuration $(_BuildConfig) $(_InternalBuildArgs) /p:AssetManifestOS=linux /p:ArchGroup=x64 /p:TargetArchitecture=x64 /p:PlatformName=x64 /p:PackageRID=linux-x64 /p:RestoreUsingNuGetTargets=false
+                ./build.sh --ci --pack --publish --configuration $(_BuildConfig) $(_InternalBuildArgs) /p:AssetManifestOS=linux /p:ArchGroup=x64 /p:TargetArchitecture=x64 /p:PlatformName=x64 /p:PackageRID=linux-x64
               displayName: 'Build and Publish'
 
             - powershell: $(CheckNuGetSizesScript)
@@ -90,7 +90,7 @@ extends:
 
             steps:
             - bash: |
-                ./build.sh --ci --pack --publish --configuration $(_BuildConfig) $(_InternalBuildArgs) /p:AssetManifestOS=linux /p:ArchGroup=arm64 /p:TargetArchitecture=arm64 /p:PlatformName=arm64 /p:PackageRID=linux-arm64 /p:RestoreUsingNuGetTargets=false
+                ./build.sh --ci --pack --publish --configuration $(_BuildConfig) $(_InternalBuildArgs) /p:AssetManifestOS=linux /p:ArchGroup=arm64 /p:TargetArchitecture=arm64 /p:PlatformName=arm64 /p:PackageRID=linux-arm64
               displayName: 'Build and Publish'
 
             - powershell: $(CheckNuGetSizesScript)
@@ -113,7 +113,7 @@ extends:
 
             steps:
             - bash: |
-                ./build.sh --ci --pack --publish --configuration $(_BuildConfig) $(_InternalBuildArgs) /p:AssetManifestOS=linux-musl /p:ArchGroup=x64 /p:TargetArchitecture=x64 /p:PlatformName=x64 /p:PackageRID=linux-musl-x64 /p:RestoreUsingNuGetTargets=false
+                ./build.sh --ci --pack --publish --configuration $(_BuildConfig) $(_InternalBuildArgs) /p:AssetManifestOS=linux-musl /p:ArchGroup=x64 /p:TargetArchitecture=x64 /p:PlatformName=x64 /p:PackageRID=linux-musl-x64
               displayName: 'Build and Publish'
 
             - powershell: $(CheckNuGetSizesScript)
@@ -136,7 +136,7 @@ extends:
 
             steps:
             - bash: |
-                ./build.sh --ci --pack --publish --configuration $(_BuildConfig) $(_InternalBuildArgs) /p:AssetManifestOS=linux-musl /p:ArchGroup=arm64 /p:TargetArchitecture=arm64 /p:PlatformName=arm64 /p:PackageRID=linux-musl-arm64 /p:RestoreUsingNuGetTargets=false
+                ./build.sh --ci --pack --publish --configuration $(_BuildConfig) $(_InternalBuildArgs) /p:AssetManifestOS=linux-musl /p:ArchGroup=arm64 /p:TargetArchitecture=arm64 /p:PlatformName=arm64 /p:PackageRID=linux-musl-arm64
               displayName: 'Build and Publish'
 
             - powershell: $(CheckNuGetSizesScript)
@@ -158,7 +158,7 @@ extends:
 
             steps:
             - bash: |
-                ./build.sh --ci --pack --publish --configuration $(_BuildConfig) $(_InternalBuildArgs) /p:ArchGroup=x64 /p:TargetArchitecture=x64 /p:RestoreUsingNuGetTargets=false
+                ./build.sh --ci --pack --publish --configuration $(_BuildConfig) $(_InternalBuildArgs) /p:ArchGroup=x64 /p:TargetArchitecture=x64 /p:AssetManifestOS=osx /p:PlatformName=x64
               displayName: 'Build and Publish'
 
             - powershell: $(CheckNuGetSizesScript)
@@ -180,7 +180,7 @@ extends:
 
             steps:
             - bash: |
-                ./build.sh --ci --pack --publish --configuration $(_BuildConfig) $(_InternalBuildArgs) /p:ArchGroup=arm64 /p:TargetArchitecture=arm64 /p:RestoreUsingNuGetTargets=false
+                ./build.sh --ci --pack --publish --configuration $(_BuildConfig) $(_InternalBuildArgs) /p:ArchGroup=arm64 /p:TargetArchitecture=arm64 /p:AssetManifestOS=osx /p:PlatformName=arm64
               displayName: 'Build and Publish'
 
             - powershell: $(CheckNuGetSizesScript)
